@@ -24,10 +24,10 @@ Không có bước build hoặc dependency để chạy website.
 
 ### Thông báo hai chiều
 
-1. Trang chủ → Ban quản lý tòa nhà. Có thể mở **Tổng quan** trên menu để vào dashboard demo mà không ghi lại hợp đồng.
+1. Trang chủ → Ban quản lý tòa nhà. Có thể mở **Bảng điều khiển** trên menu để vào dashboard demo mà không ghi lại hợp đồng.
 2. Chọn **Quản lý thông báo** → **Tạo thông báo**; nhập tiêu đề, nội dung, lịch/địa điểm nếu có và đối tượng nhận (toàn bộ/theo tầng/theo phòng).
 3. **Lưu bản nháp** chưa hiển thị cho cư dân. **Đăng thông báo** chỉ đăng trong dữ liệu demo. Tệp đính kèm chỉ lưu tên.
-4. Từ danh sách quản lý chọn **Chuyển sang cư dân demo** → **Thông báo PCCC**; mở chi tiết. Lượt mở chỉ tính một lần cho mỗi phòng demo.
+4. Nhấn logo FIREPASS để về trang chủ → **Cư dân tòa nhà** → **Thông báo** trên navbar; mở chi tiết. Lượt mở chỉ tính một lần cho mỗi phòng demo.
 5. Chuyển lại ban quản lý và mở chi tiết để xem số lượt mở, lựa chọn dự kiến tham gia. Đây không phải điểm danh hoặc bằng chứng đã hiểu nội dung.
 6. Owner có thể chỉnh sửa, chuyển về nháp hoặc gỡ. Thông báo đã gỡ vẫn được giữ trong danh sách Owner, không còn hiển thị cho Resident.
 7. Để thử phòng khác, dùng màn hình bắt đầu cư dân hiện có và chọn phòng (ví dụ 403 hoặc 608). Đây là chọn danh tính demo, không phải đăng nhập thực.
@@ -37,7 +37,7 @@ Không có bước build hoặc dependency để chạy website.
 1. Cổng cư dân → **Báo cáo an toàn** → **Gửi phản ánh**.
 2. Điền loại vấn đề, vị trí, mô tả; có thể đính kèm ảnh PNG/JPG/WebP tối đa 500 KB. Ảnh được lưu trong localStorage, không upload server.
 3. Nhận mã `FP-RPT-004` trở đi, trạng thái **Mới tiếp nhận**, với thông báo **Đã ghi nhận — Chờ ban quản lý xem xét**.
-4. Chuyển sang ban quản lý → **Phản ánh an toàn** → mở chi tiết → cập nhật trạng thái và phản hồi.
+4. Về trang chủ, chọn ban quản lý → **Tiếp nhận phản ánh** → mở chi tiết → cập nhật trạng thái và phản hồi.
 5. Chuyển lại cư dân, mở **Tiến độ phản ánh của tôi** để xem thay đổi.
 6. Không có danh sách phản ánh công khai. Cư dân chỉ thấy phản ánh thuộc phòng demo đang chọn; BQL vẫn thấy người gửi. Checkbox ẩn tên không tạo cơ chế ẩn danh hay phân quyền bảo mật thực.
 

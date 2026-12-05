@@ -29,6 +29,19 @@ const KEY='firepass_community_v3';
   const screen=()=>page.locator('.screen.current');
   const passed=text=>{passes.push(text);console.log('PASS '+text)};
   const initial=await data();assert.equal(initial.announcements.length,3);assert.equal(initial.reports.length,3);passed('three announcement and report samples, script initialization');
+  // UI decluttering: normal pages have no repeated demo banners or role-switch controls.
+  for(const id of ['ownerAnnouncements','ownerReports','residentAnnouncements','residentReports','residentCommunity','ownerAnnouncementEdit','residentReportForm']){
+   await go(id);assert.equal(await screen().locator('.fp3-demo-note').count(),0);assert.ok(!/Chuyển sang .*demo|Không gian thử nghiệm/.test(await screen().innerText()));
+  }
+  await go('ownerDashboard');assert.equal(await page.locator('#fp3DashboardLinks .fp3-card').count(),2);assert.ok(!(await screen().innerText()).includes('Dữ liệu trên trình duyệt này'));
+  assert.deepEqual(await page.locator('#mainNav button').allTextContents(),['Bảng điều khiển','Tòa nhà','Cư dân','Quản lý thông báo','Tiếp nhận phản ánh']);
+  await page.locator('#mainNav').getByRole('button',{name:'Tiếp nhận phản ánh',exact:true}).click();assert.equal(await screen().getAttribute('id'),'ownerReports');
+  for(const id of ['residentQuick','residentIntro']){if(id==='residentQuick')await page.evaluate(()=>{state.residentSignedAt='demo-complete'});await go(id);assert.equal(await screen().getByRole('button',{name:'Không gian cư dân',exact:true}).count(),0);assert.equal(await screen().getByRole('button',{name:'Thông báo PCCC',exact:true}).count(),0);assert.equal(await screen().getByRole('button',{name:'Báo cáo an toàn',exact:true}).count(),0)}
+  await page.evaluate(()=>{state.residentSignedAt=null});await go('residentCommunity');
+  assert.deepEqual(await page.locator('#mainNav button').allTextContents(),['Cư dân','Thông tin an toàn','Thông báo','Phản ánh','Tin tức PCCC']);
+  await page.locator('#mainNav').getByRole('button',{name:'Phản ánh',exact:true}).click();assert.equal(await screen().getAttribute('id'),'residentSafety');
+  await go('landing');assert.equal(await page.locator('#mainNav').getByRole('button',{name:'Hỗ trợ',exact:true}).count(),1);
+  passed('requested demo clutter removed, role navigation renamed and public navigation preserved');
   // Test 1: assistant location/fallback/urgency and clickable navigation.
   await page.locator('#fp3ChatLaunch').click();
   await page.locator('#fp3ChatInput').fill('Bình chữa cháy gần phòng 608 ở đâu?');await page.locator('.fp3-chat-form button').click();
@@ -47,7 +60,7 @@ const KEY='firepass_community_v3';
   await page.locator('#fp3AnnTitle').fill('Tập huấn kiểm thử V3');await page.locator('#fp3AnnBody').fill('Nội dung lịch tập huấn được nhập từ giao diện.');await page.locator('#fp3AnnDate').fill('2026-12-20T14:00');await page.locator('#fp3AnnLocation').fill('Sảnh tầng 1');
   await screen().getByRole('button',{name:'Đăng thông báo',exact:true}).click();
   let a=(await data()).announcements.find(x=>x.title==='Tập huấn kiểm thử V3');assert.equal(a.status,'published');
-  await screen().getByRole('button',{name:'Chuyển sang cư dân demo',exact:true}).click();await screen().getByRole('button',{name:'Xem thông báo',exact:true}).click();
+  await page.locator('.brand').click();await page.locator('.role-card').filter({hasText:'Cư dân tòa nhà'}).click();await page.locator('#mainNav').getByRole('button',{name:'Thông báo',exact:true}).click();
   const card=screen().locator('.fp3-card').filter({has:page.getByRole('heading',{name:'Tập huấn kiểm thử V3',exact:true})});await card.getByRole('button',{name:'Xem chi tiết',exact:true}).click();
   assert.equal((await data()).announcements.find(x=>x.id===a.id).views.length,1);
   await screen().getByRole('button',{name:'Tôi dự kiến tham gia',exact:true}).click();assert.equal(Object.values((await data()).announcements.find(x=>x.id===a.id).rsvps)[0],'yes');
@@ -94,7 +107,7 @@ const KEY='firepass_community_v3';
   for(const width of [1440,1024,768,390,360]){
    await page.setViewportSize({width,height:900});
    for(const id of routes){await go(id);const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(dimensions.scroll<=dimensions.width+1,`${id} overflow at ${width}: ${dimensions.scroll}`)}
-   if(width===390){await go('residentCommunity');await page.waitForTimeout(250);await page.locator('#toast').evaluate(e=>e.classList.remove('show'));await page.screenshot({path:path.join(output,'resident-mobile.png'),fullPage:true});await page.locator('#mobileNavToggle').click();assert.equal(await page.locator('#mainNav').isVisible(),true);await page.locator('#mainNav').getByRole('button',{name:'Thông báo PCCC',exact:true}).click();await page.locator('#fp3Bell').click();assert.equal(await screen().getAttribute('id'),'residentAnnouncements');await page.locator('#fp3ChatLaunch').click();await page.screenshot({path:path.join(output,'chat-mobile.png'),fullPage:true});await page.keyboard.press('Escape')}
+   if(width===390){await go('residentCommunity');await page.waitForTimeout(250);await page.locator('#toast').evaluate(e=>e.classList.remove('show'));await page.screenshot({path:path.join(output,'resident-mobile.png'),fullPage:true});await page.locator('#mobileNavToggle').click();assert.equal(await page.locator('#mainNav').isVisible(),true);await page.locator('#mainNav').getByRole('button',{name:'Thông báo',exact:true}).click();await page.locator('#fp3Bell').click();assert.equal(await screen().getAttribute('id'),'residentAnnouncements');await page.locator('#fp3ChatLaunch').click();await page.screenshot({path:path.join(output,'chat-mobile.png'),fullPage:true});await page.keyboard.press('Escape')}
   }
   assert.equal(errors.length,0,errors.join('\n'));passed('desktop/tablet/mobile layouts 1440/1024/768/390/360, hamburger/bell/chat and zero JS errors');
   const offline=await browser.newContext(),offlinePage=await offline.newPage();await offlinePage.goto('file:///'+path.join(root,'index.html').replaceAll('\\','/'));await offlinePage.waitForFunction(()=>typeof FPC==='object');await offline.setOffline(true);await offlinePage.evaluate(()=>navigate('residentSafety'));assert.equal(await offlinePage.locator('.screen.current').getAttribute('id'),'residentSafety');await offline.close();passed('direct file opening and offline local features');
