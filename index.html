@@ -179,7 +179,7 @@ body{font-size:16px}.topnav button{font-size:14px;white-space:nowrap}.topnav{gap
 @media(max-width:640px){.v45-document-paper{padding:15px}.v45-view-meta,.v45-contract-signatures{grid-template-columns:1fr}.v45-file-preview{padding:12px;min-height:150px}.v45-edit-card .form-grid{grid-template-columns:1fr}.v45-file-preview iframe{height:480px}.account-tabs .tab{white-space:normal;line-height:1.4;text-align:center;max-width:100%}}
 @media print{body.v45-print-only .topbar,body.v45-print-only main>section:not(#ownerContractView),body.v45-print-only #ownerContractView .v45-document-header,body.v45-print-only #ownerContractView .v45-screen-actions{display:none!important}body.v45-print-only #ownerContractView{display:block!important}body.v45-print-only .v45-document-paper{border:0;box-shadow:none;padding:0}.v45-print-contract{break-inside:auto}}
 </style>
-<link rel="stylesheet" href="community.css"/>
+<link rel="stylesheet" href="community.css?v=20261206-dashboard"/>
 </head>
 <body>
 <header class="topbar">
@@ -281,7 +281,7 @@ body{font-size:16px}.topnav button{font-size:14px;white-space:nowrap}.topnav{gap
 <section class="screen" id="ownerSign"><div class="screen-head"><div><span class="eyebrow">BƯỚC 6 • KÝ HỢP ĐỒNG</span><h2>Ký hợp đồng</h2><p>Ban quản lý ký xác nhận hợp đồng mẫu sau khi hoàn thành thanh toán demo.</p></div></div><div class="panel v4-narrow"><div class="success-note">✓ Thanh toán demo đã được ghi nhận.</div><div class="v4-sign-zone"><h3>Chữ ký Bên B — Ban quản lý</h3><button class="btn light" onclick="openSignatureModal('owner')">✍ Ký tên ở đây</button><div id="ownerSignaturePreview" class="v4-sign-preview muted"></div><button class="btn light mini" onclick="clearV4Sign('owner')">Xóa chữ ký</button></div><div class="action-row"><button class="btn light" onclick="navigate('ownerPayment')">← Quay lại</button><button class="btn primary" id="ownerSignFinishBtn" onclick="finalizeOwnerSigning()" disabled>Xác nhận & ký hợp đồng →</button></div></div></section>
 <section class="screen" id="ownerActivation"><div class="result-layout"><div class="result-symbol success">✓</div><h2>Đã ghi nhận hợp đồng thành công!</h2><p>Đội ngũ FIREPASS sẽ tiếp nhận thông tin và chuẩn bị nội dung hướng dẫn dành riêng cho tòa nhà.</p><div class="notice blue wide">Hồ sơ đang được rà soát và cấu hình sẽ do đội ngũ FIREPASS thực hiện offline. Việc ký hợp đồng không chứng nhận tòa nhà an toàn hoặc tự động mở hướng dẫn cho cư dân.</div><div class="center-actions"><button class="btn light" onclick="navigate('account','owner')">Xem hợp đồng đã lưu</button><button class="btn primary" onclick="navigate('ownerDashboard')">Đi đến Dashboard →</button></div></div></section>
 
-<section class="screen" id="ownerDashboard"><div class="screen-head"><div><span class="eyebrow">BẢNG QUẢN LÝ • BẢN DEMO</span><h2>Quản lý FIREPASS</h2><p id="dashBuilding">Sunrise Apartment • Theo dõi việc hướng dẫn an toàn cho cư dân</p></div><button class="btn light" onclick="navigate('account')">▤ Hồ sơ của tôi →</button></div>
+<section class="screen" id="ownerDashboard"><div class="screen-head"><div><span class="eyebrow">BẢNG QUẢN LÝ • BẢN DEMO</span><h2>Quản lý tòa nhà</h2><p id="dashBuilding">Sunrise Apartment • Theo dõi việc hướng dẫn an toàn cho cư dân</p></div></div>
  <div class="stat-grid"><div class="stat"><span>Tổng số phòng</span><strong>24</strong></div><div class="stat"><span>Đã hoàn thành</span><strong class="green-text" id="statComplete">18</strong></div><div class="stat"><span>Đang thực hiện</span><strong id="statInProgress">2</strong></div><div class="stat"><span>Chưa hoàn thành</span><strong id="statPending">4</strong></div></div><div class="notice amber" id="dashboardAlert" style="margin-bottom:18px">🔔 CẦN CHÚ Ý — 3 phòng chưa đăng ký FirePass · 2 cư dân chưa hoàn thành <button class="btn mini light" onclick="jumpResidentRows()">Xem danh sách</button><button class="btn mini light" onclick="toast('Đã mô phỏng gửi nhắc nhở.')">Gửi nhắc nhở</button></div><div class="dash-grid"><div class="panel"><div class="panel-title"><h3>Theo dõi cư dân</h3><button class="btn mini light" onclick="toast('Đã mô phỏng gửi nhắc nhở đến cư dân.')">Gửi nhắc nhở</button></div><div class="table-scroll"><table><thead><tr><th>Phòng</th><th>Cư dân</th><th>Trạng thái</th><th>Ngày hoàn thành</th><th>Hồ sơ</th></tr></thead><tbody id="residentRows"></tbody></table></div></div><div class="panel qr-panel"><h3>Mã QR của tòa nhà</h3><div class="qr-graphic" aria-label="Mã QR minh họa"></div><p>Mã QR minh họa; cư dân chỉ được kích hoạt khi nội dung đã được kiểm tra và chuẩn bị xong.</p><span class="badge amber">QR minh họa</span></div></div>
 </section>
 <section class="screen" id="residentStart"><div class="resident-container"><div class="panel resident-hero"><div><span class="eyebrow">CHÀO MỪNG ĐẾN VỚI FIREPASS</span><h1 class="resident-title">An toàn hôm nay<br/><em>Cho ngày mai yên tâm</em></h1><p>Hướng dẫn thiết bị PCCC và lối thoát hiểm riêng cho tòa nhà của bạn.</p><label for="residentBuilding">Tòa nhà của bạn</label><select id="residentBuilding"><option>Sunrise Apartment</option></select><label for="residentNameEntry" style="margin-top:15px">Họ và tên (dữ liệu demo)</label><input id="residentNameEntry" value="Nguyễn Hà Anh" placeholder="Nhập tên dùng trong bản xác nhận" class="resident-input"/><label for="residentPhoneEntry" style="margin-top:15px">Số điện thoại (không bắt buộc)</label><input id="residentPhoneEntry" value="0123 456 789" placeholder="Ví dụ: 0123 456 789" class="resident-input"/><label for="residentRoom" style="margin-top:15px">Số phòng</label><select id="residentRoom" onchange="updateResidentRoom()"><option value="403">403</option><option value="401">401</option><option value="402">402</option><option value="404">404</option><option value="405">405</option><option value="406">406</option><option value="608">608</option><option value="603">603</option></select><button class="btn primary block" onclick="startResident()">Bắt đầu FirePass →</button></div><div class="resident-illustration"><div>📱</div><span>🧯</span><p>Biết thiết bị ở đâu.<br/>Biết đường thoát nào gần nhất.</p></div></div></div></section>
@@ -726,7 +726,6 @@ function renderV4Navigation(id){
   const items=own ? [
     ['Tổng quan',"navigate('ownerDashboard')"],
     ['Tòa nhà',"navigate('ownerProfile')"],
-    ['Cư dân',"navigate('ownerDashboard');jumpResidentRows()"],
     ['Tin tức PCCC',"navigate('fireNews')"],
     ['Hỗ trợ',"navigate('support')"]
   ] : [
@@ -1510,6 +1509,6 @@ printSigned=function(type){
 };
 
 </script>
-<script src="community.js"></script>
+<script src="community.js?v=20261206-dashboard"></script>
 </body>
 </html>

@@ -35,6 +35,8 @@ const KEY='firepass_community_v3';
   }
   await go('ownerDashboard');assert.equal(await page.locator('#fp3DashboardLinks .fp3-card').count(),2);assert.ok(!(await screen().innerText()).includes('Dữ liệu trên trình duyệt này'));
   assert.deepEqual(await page.locator('#mainNav button').allTextContents(),['Trang chủ','Bảng điều khiển','Tòa nhà','Quản lý thông báo','Tiếp nhận phản ánh']);
+  assert.equal(await screen().getByRole('heading',{name:'Quản lý tòa nhà',exact:true}).count(),1);assert.equal(await screen().getByRole('button',{name:/Hồ sơ của tôi/}).count(),0);assert.equal(await page.locator('.account-btn').isVisible(),true);
+  assert.equal(await page.locator('#mainNav').getByRole('button',{name:'Cư dân',exact:true}).count(),0);
   await page.locator('#mainNav').getByRole('button',{name:'Tiếp nhận phản ánh',exact:true}).click();assert.equal(await screen().getAttribute('id'),'ownerReports');
   for(const id of ['residentQuick','residentIntro']){if(id==='residentQuick')await page.evaluate(()=>{state.residentSignedAt='demo-complete'});await go(id);assert.equal(await screen().getByRole('button',{name:'Không gian cư dân',exact:true}).count(),0);assert.equal(await screen().getByRole('button',{name:'Thông báo PCCC',exact:true}).count(),0);assert.equal(await screen().getByRole('button',{name:'Báo cáo an toàn',exact:true}).count(),0)}
   await page.evaluate(()=>{state.residentSignedAt=null});await go('residentCommunity');
