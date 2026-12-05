@@ -27,7 +27,7 @@ Không có bước build hoặc dependency để chạy website.
 1. Trang chủ → Ban quản lý tòa nhà. Có thể mở **Bảng điều khiển** trên menu để vào dashboard demo mà không ghi lại hợp đồng.
 2. Chọn **Quản lý thông báo** → **Tạo thông báo**; nhập tiêu đề, nội dung, lịch/địa điểm nếu có và đối tượng nhận (toàn bộ/theo tầng/theo phòng).
 3. **Lưu bản nháp** chưa hiển thị cho cư dân. **Đăng thông báo** chỉ đăng trong dữ liệu demo. Tệp đính kèm chỉ lưu tên.
-4. Nhấn logo FIREPASS để về trang chủ → **Cư dân tòa nhà** → **Thông báo** trên navbar; mở chi tiết. Lượt mở chỉ tính một lần cho mỗi phòng demo.
+4. Nhấn logo FIREPASS để về trang chủ → **Cư dân tòa nhà** → **Bảng tin tòa nhà** trên navbar; mở chi tiết. Lượt mở chỉ tính một lần cho mỗi phòng demo.
 5. Chuyển lại ban quản lý và mở chi tiết để xem số lượt mở, lựa chọn dự kiến tham gia. Đây không phải điểm danh hoặc bằng chứng đã hiểu nội dung.
 6. Owner có thể chỉnh sửa, chuyển về nháp hoặc gỡ. Thông báo đã gỡ vẫn được giữ trong danh sách Owner, không còn hiển thị cho Resident.
 7. Để thử phòng khác, dùng màn hình bắt đầu cư dân hiện có và chọn phòng (ví dụ 403 hoặc 608). Đây là chọn danh tính demo, không phải đăng nhập thực.
@@ -43,12 +43,12 @@ Không có bước build hoặc dependency để chạy website.
 
 ### Trợ lý và kênh chính thức
 
-- Nút nổi **Trợ lý FIREPASS · Demo** tra cứu bằng bộ quy tắc/câu trả lời kiểm soát. Không có mô hình AI hoặc API key.
-- Có câu hỏi gợi ý, câu hỏi tự nhập, CTA bản đồ/thông báo/hướng dẫn/hồ sơ.
+- Nút nổi **Trợ lý FIREPASS · Demo** tra cứu dữ liệu tòa nhà và 12 chủ đề PCCC có nguồn chính thức (thoát nạn, thang máy, khói/cửa nóng, bình chữa cháy, điện, sạc xe điện, gas, gọi 114). Không có mô hình AI hoặc API key; không thể trả lời mọi câu hỏi tự do. Mỗi câu trả lời kiến thức có link nguồn, bộ nội dung được đối chiếu ngày 06/12/2026. Câu chưa có nội dung phù hợp được báo rõ, không tự sinh câu trả lời.
+- Có câu hỏi gợi ý, câu hỏi tự nhập, CTA bản đồ/thông báo/hướng dẫn/hồ sơ. Câu hỏi tìm hiểu được tách khỏi tình huống đang có cháy/khói hoặc người mắc kẹt; tình huống khẩn cấp được ưu tiên thông tin 114.
 - Sơ đồ và vị trí dùng dataset minh họa Sunrise Apartment của source cũ. Trợ lý không coi đó là vị trí đã xác minh thực địa; phòng/tòa nhà không có dữ liệu sẽ nhận câu trả lời thiếu thông tin.
 - Câu hỏi về khói, cháy đang xảy ra, người mắc kẹt hoặc khẩn cấp nhận ngay thông tin **114**, không tiếp tục suy đoán quy trình chữa cháy.
 - **Phản ánh đến cơ quan chức năng** dẫn sang hướng dẫn và ứng dụng **Báo cháy 114** độc lập với Owner. FIREPASS không có form báo thành công gửi tới Cảnh sát PCCC và không tự chuyển nội dung cho Owner.
-- **Gọi 114** là liên kết `tel:114`; thiết bị có thể mở ứng dụng quay số. Trên desktop có hướng dẫn dùng điện thoại. FIREPASS không tự đặt cuộc gọi và không có trạng thái kết nối.
+- Nút **Gọi 114** luôn hiện ngay trên nút chat, độc lập với cuộc hội thoại. **Gọi 114** là liên kết `tel:114`; thiết bị có thể mở ứng dụng quay số. Trên desktop có hướng dẫn dùng điện thoại. FIREPASS không tự đặt cuộc gọi và không có trạng thái kết nối.
 
 Nguồn cho kênh chính thức:
 

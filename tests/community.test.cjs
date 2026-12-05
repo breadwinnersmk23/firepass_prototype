@@ -34,14 +34,18 @@ const KEY='firepass_community_v3';
    await go(id);assert.equal(await screen().locator('.fp3-demo-note').count(),0);assert.ok(!/Chuyển sang .*demo|Không gian thử nghiệm/.test(await screen().innerText()));
   }
   await go('ownerDashboard');assert.equal(await page.locator('#fp3DashboardLinks .fp3-card').count(),2);assert.ok(!(await screen().innerText()).includes('Dữ liệu trên trình duyệt này'));
-  assert.deepEqual(await page.locator('#mainNav button').allTextContents(),['Bảng điều khiển','Tòa nhà','Cư dân','Quản lý thông báo','Tiếp nhận phản ánh']);
+  assert.deepEqual(await page.locator('#mainNav button').allTextContents(),['Trang chủ','Bảng điều khiển','Tòa nhà','Cư dân','Quản lý thông báo','Tiếp nhận phản ánh']);
   await page.locator('#mainNav').getByRole('button',{name:'Tiếp nhận phản ánh',exact:true}).click();assert.equal(await screen().getAttribute('id'),'ownerReports');
   for(const id of ['residentQuick','residentIntro']){if(id==='residentQuick')await page.evaluate(()=>{state.residentSignedAt='demo-complete'});await go(id);assert.equal(await screen().getByRole('button',{name:'Không gian cư dân',exact:true}).count(),0);assert.equal(await screen().getByRole('button',{name:'Thông báo PCCC',exact:true}).count(),0);assert.equal(await screen().getByRole('button',{name:'Báo cáo an toàn',exact:true}).count(),0)}
   await page.evaluate(()=>{state.residentSignedAt=null});await go('residentCommunity');
-  assert.deepEqual(await page.locator('#mainNav button').allTextContents(),['Cư dân','Thông tin an toàn','Thông báo','Phản ánh','Tin tức PCCC']);
+  assert.deepEqual(await page.locator('#mainNav button').allTextContents(),['Trang chủ','Cư dân','Thông tin an toàn','Bảng tin tòa nhà','Phản ánh','Tin tức PCCC']);
   await page.locator('#mainNav').getByRole('button',{name:'Phản ánh',exact:true}).click();assert.equal(await screen().getAttribute('id'),'residentSafety');
   await go('landing');assert.equal(await page.locator('#mainNav').getByRole('button',{name:'Hỗ trợ',exact:true}).count(),1);
   passed('requested demo clutter removed, role navigation renamed and public navigation preserved');
+  await go('ownerDashboard');await page.locator('#mainNav').getByRole('button',{name:'Trang chủ',exact:true}).click();assert.equal(await screen().getAttribute('id'),'landing');
+  await go('residentCommunity');await page.locator('#mainNav').getByRole('button',{name:'Trang chủ',exact:true}).click();assert.equal(await screen().getAttribute('id'),'landing');
+  assert.equal(await page.locator('#fp3EmergencyCall').getAttribute('href'),'tel:114');assert.equal(await page.locator('#fp3EmergencyCall').isVisible(),true);
+  const callBox=await page.locator('#fp3EmergencyCall').boundingBox(),chatBox=await page.locator('#fp3ChatLaunch').boundingBox();assert.ok(callBox.y+callBox.height<chatBox.y);
   // Test 1: assistant location/fallback/urgency and clickable navigation.
   await page.locator('#fp3ChatLaunch').click();
   await page.locator('#fp3ChatInput').fill('Bình chữa cháy gần phòng 608 ở đâu?');await page.locator('.fp3-chat-form button').click();
@@ -54,13 +58,20 @@ const KEY='firepass_community_v3';
   const emergency=await page.evaluate(()=>FPC.assistantReply('Có khói và người mắc kẹt tầng 6'));assert.equal(emergency.emergency,true);assert.equal(emergency.action,'call');
   await page.locator('#fp3ChatLaunch').click();await page.locator('#fp3ChatInput').fill('Có khói và người mắc kẹt');await page.locator('.fp3-chat-form button').click();
   assert.equal(await page.locator('#fp3ChatLog a').last().getAttribute('href'),'tel:114');await page.keyboard.press('Escape');passed('assistant demo location, map CTA, missing data and emergency 114 (no call placed)');
+  // General knowledge is curated and sourced; live hazards must still bypass lengthy answers.
+  const knowledgeCases=[['Vì sao không dùng thang máy khi có cháy?','elevator'],['Nếu cửa phòng nóng thì làm gì?','hot-door'],['Cách di chuyển khi có khói?','smoke'],['Cách phòng tránh rò rỉ gas?','gas'],['Có nên sạc xe điện qua đêm?','battery'],['Làm sao tránh quá tải ổ cắm?','electric'],['Bảo trì bình chữa cháy như thế nào?','extinguisher-inspection'],['Cách dùng bình chữa cháy?','extinguisher-use'],['Bình CO2 khác bình bột thế nào?','extinguisher-types'],['Gọi 114 cần nói thông tin gì?','call114'],['Cách chuẩn bị lối thoát nạn?','escape-preparation'],['PCCC là gì?','prevention']];
+  for(const [question,topic] of knowledgeCases){const reply=await page.evaluate(q=>FPC.assistantReply(q),question);assert.equal(reply.topic,topic,question);assert.ok(reply.source?.url.startsWith('https://'),question);assert.notEqual(reply.action,'map',question);assert.ok(!reply.emergency,question)}
+  for(const q of ['Tôi đang thấy khói ở tầng 6','Cháy nhà rồi cứu tôi','Nhà tôi có mùi gas','Làm gì khi tôi đang mắc kẹt?']){assert.equal((await page.evaluate(q=>FPC.assistantReply(q),q)).emergency,true,q)}
+  const unknown=await page.evaluate(()=>FPC.assistantReply('Quy chuẩn thiết kế kho hóa chất XYZ cần độ dày tường bao nhiêu?'));assert.match(unknown.text,/Chưa có câu trả lời/);assert.ok(!unknown.source);
+  await page.evaluate(()=>FPC.ask('Có nên sạc xe điện qua đêm?'));const sourceLink=page.locator('#fp3ChatLog .fp3-source').last();assert.match(await sourceLink.getAttribute('href'),/bocongan.gov.vn/);assert.equal(await sourceLink.getAttribute('target'),'_blank');await page.keyboard.press('Escape');
+  passed('12 curated PCCC topics with official sources, live emergency priority and honest unknown fallback');
   // Test 2: owner publishes, resident sees, read receipt, RSVP, edit, draft, target, withdrawal.
   await go('ownerDashboard');await page.locator('#fp3DashboardLinks').getByRole('button',{name:'Quản lý thông báo',exact:true}).click();
   await screen().getByRole('button',{name:'+ Tạo thông báo',exact:true}).click();
   await page.locator('#fp3AnnTitle').fill('Tập huấn kiểm thử V3');await page.locator('#fp3AnnBody').fill('Nội dung lịch tập huấn được nhập từ giao diện.');await page.locator('#fp3AnnDate').fill('2026-12-20T14:00');await page.locator('#fp3AnnLocation').fill('Sảnh tầng 1');
   await screen().getByRole('button',{name:'Đăng thông báo',exact:true}).click();
   let a=(await data()).announcements.find(x=>x.title==='Tập huấn kiểm thử V3');assert.equal(a.status,'published');
-  await page.locator('.brand').click();await page.locator('.role-card').filter({hasText:'Cư dân tòa nhà'}).click();await page.locator('#mainNav').getByRole('button',{name:'Thông báo',exact:true}).click();
+  await page.locator('.brand').click();await page.locator('.role-card').filter({hasText:'Cư dân tòa nhà'}).click();await page.locator('#mainNav').getByRole('button',{name:'Bảng tin tòa nhà',exact:true}).click();
   const card=screen().locator('.fp3-card').filter({has:page.getByRole('heading',{name:'Tập huấn kiểm thử V3',exact:true})});await card.getByRole('button',{name:'Xem chi tiết',exact:true}).click();
   assert.equal((await data()).announcements.find(x=>x.id===a.id).views.length,1);
   await screen().getByRole('button',{name:'Tôi dự kiến tham gia',exact:true}).click();assert.equal(Object.values((await data()).announcements.find(x=>x.id===a.id).rsvps)[0],'yes');
@@ -104,10 +115,12 @@ const KEY='firepass_community_v3';
   await go('ownerDashboard');await page.screenshot({path:path.join(output,'owner-desktop.png'),fullPage:true});
   // All new routes with appropriate selected details and viewports; no horizontal overflow.
   const routes=['ownerDashboard','ownerAnnouncements','ownerAnnouncementEdit','ownerReports','residentCommunity','residentAnnouncements','residentSafety','residentReportForm','residentReports','residentOfficial'];
-  for(const width of [1440,1024,768,390,360]){
+  for(const width of [1440,1280,1200,1181,1180,1024,768,390,360]){
    await page.setViewportSize({width,height:900});
    for(const id of routes){await go(id);const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(dimensions.scroll<=dimensions.width+1,`${id} overflow at ${width}: ${dimensions.scroll}`)}
-   if(width===390){await go('residentCommunity');await page.waitForTimeout(250);await page.locator('#toast').evaluate(e=>e.classList.remove('show'));await page.screenshot({path:path.join(output,'resident-mobile.png'),fullPage:true});await page.locator('#mobileNavToggle').click();assert.equal(await page.locator('#mainNav').isVisible(),true);await page.locator('#mainNav').getByRole('button',{name:'Thông báo',exact:true}).click();await page.locator('#fp3Bell').click();assert.equal(await screen().getAttribute('id'),'residentAnnouncements');await page.locator('#fp3ChatLaunch').click();await page.screenshot({path:path.join(output,'chat-mobile.png'),fullPage:true});await page.keyboard.press('Escape')}
+   await go('residentCommunity');await page.locator('#fp3ChatLaunch').click();const popup=await page.locator('#fp3Chat').boundingBox(),emergencyButton=await page.locator('#fp3EmergencyCall').boundingBox();assert.ok(popup.y>=0);assert.ok(popup.y+popup.height<=emergencyButton.y, 'Chat must not cover 114');await page.keyboard.press('Escape');
+   if(width===1440){await go('ownerDashboard');assert.equal(await page.locator('#mainNav button').first().evaluate(e=>getComputedStyle(e).fontSize),'14px')}
+   if(width===390){await go('residentCommunity');await page.waitForTimeout(250);await page.locator('#toast').evaluate(e=>e.classList.remove('show'));await page.screenshot({path:path.join(output,'resident-mobile.png'),fullPage:true});await page.locator('#mobileNavToggle').click();assert.equal(await page.locator('#mainNav').isVisible(),true);await page.locator('#mainNav').getByRole('button',{name:'Bảng tin tòa nhà',exact:true}).click();await page.locator('#fp3Bell').click();assert.equal(await screen().getAttribute('id'),'residentAnnouncements');await page.locator('#fp3ChatLaunch').click();await page.screenshot({path:path.join(output,'chat-mobile.png'),fullPage:true});await page.keyboard.press('Escape')}
   }
   assert.equal(errors.length,0,errors.join('\n'));passed('desktop/tablet/mobile layouts 1440/1024/768/390/360, hamburger/bell/chat and zero JS errors');
   const offline=await browser.newContext(),offlinePage=await offline.newPage();await offlinePage.goto('file:///'+path.join(root,'index.html').replaceAll('\\','/'));await offlinePage.waitForFunction(()=>typeof FPC==='object');await offline.setOffline(true);await offlinePage.evaluate(()=>navigate('residentSafety'));assert.equal(await offlinePage.locator('.screen.current').getAttribute('id'),'residentSafety');await offline.close();passed('direct file opening and offline local features');
