@@ -901,7 +901,13 @@ renderResidentMap=function(){
   $('resFloorText').textContent=`tầng ${floor}`;
   $('resRoomSentence').textContent=floor===currentFloor?`, phòng ${state.resident.room}`:` (phòng của bạn ở tầng ${currentFloor})`;
   $('residentFloorTabs').innerHTML=[3,4,5,6].map(n=>`<button class="tab ${n===floor?'active':''}" onclick="state.selectedFloor=${n};persist();renderResidentMap()">Tầng ${n}</button>`).join('');
-  $('residentFloorMap').innerHTML=renderMap(floor,state.resident.room);
+  const host=$('residentFloorMap');host.replaceChildren();
+  const dataset=window.FIREPASS_CHALLENGE_DATA?.datasets.find(d=>d.building===state.owner.building&&d.mapAdapter==='legacy-demo-map'&&d.floors.includes(Number(floor)));
+  if(dataset&&typeof FirepassChallengeMap==='function')FirepassChallengeMap(host,{floor,room:state.resident.room,zones:dataset.zones,interactive:true,onSelect:id=>{
+    const info={stairs:[loc.stair,loc.stairPosition],hallway:['Hành lang',`Hành lang tầng ${floor}`],extinguisher:['Bình chữa cháy',loc.extinguisher],alarm:['Chuông báo cháy',loc.alarm]}[id];
+    if(info){$('mapNearby').querySelector('strong').textContent=info[0];$('mapNearby').querySelector('p').textContent='Vị trí: '+info[1]+'.'}
+  }});
+  else host.textContent='Chưa có mô hình tầng phù hợp với tòa nhà này.';
   if(!$('mapNearby')){
     const block=document.createElement('div');block.id='mapNearby';block.className='v4-nearby';
     $('residentFloorMap').parentElement.after(block);
@@ -1513,7 +1519,7 @@ printSigned=function(type){
 </script>
 <script src="community.js?v=20261206-clean"></script>
 <script src="safety-challenge-data.js?v=1"></script>
-<script src="safety-challenge-map.js?v=3"></script>
+<script src="safety-challenge-map.js?v=4"></script>
 <script src="safety-challenge.js?v=2"></script>
 <script src="kids-game-data.js?v=1"></script>
 <script src="kids-game.js?v=4"></script>

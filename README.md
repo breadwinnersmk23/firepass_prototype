@@ -128,3 +128,5 @@ Navbar đã bỏ nhãn BẢN DEMO V3 trên toàn bộ trang; nút Thông báo v�
 Lời nhắc chọn ảnh của game được làm nổi bật ngay dưới câu hỏi; dòng ghi chú demo cuối trang đã bỏ khỏi toàn bộ màn hình game. Thông tin ảnh minh họa vẫn được ghi trong tài liệu assets.
 
 Theo yêu cầu trình bày, presentation.js bỏ nhãn chữ Demo trong nội dung giao diện khi khởi tạo và khi render lại. Dải ghi chú vàng không có thao tác được bỏ; dải có nút/link giữ thao tác và đổi sang nền xanh. Chỉ thay DOM hiển thị, không sửa giá trị form, bản ghi lưu trữ, cờ demo hoặc đáp án/điều kiện hoàn thành. Thông tin prototype và giới hạn triển khai vẫn lưu trong tài liệu dự án. Ba nút trong Không gian cư dân căn cùng đáy; kết quả game hiển thị lời khen lớn thay đoạn chữ nhỏ.
+
+Trang Sơ đồ & lối thoát của cư dân (residentMap), gồm chế độ học, xem lại và mở từ nội dung thiết bị, dùng chung mô hình 3D của Safety Challenge. Giữ các tab tầng và phòng đã chọn. Điểm chọn chỉ mở thông tin vị trí trong mapNearby; không tính câu trả lời/game hoặc thay đổi tiến độ học. Không vẽ tuyến thoát nạn mới.
