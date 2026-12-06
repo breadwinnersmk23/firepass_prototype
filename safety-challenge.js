@@ -43,29 +43,11 @@ function open(requested){
  if(!commit({challengeScreenMode:mode}))return;
  reviewIndex=null;navigate('residentChallenge');
 }
-function progressHtml(step,done){return `<p id="scProgressText" class="sc-hint">${done?'Hoàn thành':'Thử thách'} ${step+1}/3 · Khoảng 30–60 giây mỗi thử thách, không giới hạn thời gian.</p><ol class="sc-progress" aria-label="Tiến độ thử thách">${['Lối thoát','Thiết bị','Tình huống'].map((name,i)=>`<li class="${done||i<step?'done':i===step?'active':''}" ${!done&&i===step?'aria-current="step"':''}>${i+1} · ${name}</li>`).join('')}</ol>`}
+function progressHtml(step,done){return `<span id="scProgressText" class="sc-sr-only">${done?'Hoàn thành':'Thử thách'} ${step+1}/3</span><ol class="sc-progress" aria-label="Tiến độ thử thách">${['Lối thoát','Thiết bị','Tình huống'].map((name,i)=>`<li class="${done||i<step?'done':i===step?'active':''}" ${!done&&i===step?'aria-current="step"':''}>${i+1} · ${name}</li>`).join('')}</ol>`}
 function sourceLink(c){return c?.source?.url?`<a class="sc-source" href="${esc(c.source.url)}" target="_blank" rel="noopener noreferrer">Nguồn: ${esc(c.source.title)} ↗</a>`:''}
-function note(){return '<div class="sc-note">Sơ đồ và vị trí chỉ là minh họa demo, chưa xác minh tại công trình. Kết quả trò chơi không chứng minh năng lực xử lý hỏa hoạn thực tế.</div>'}
-function baseMap(){
- const holder=document.createElement('div');holder.innerHTML=renderMap(Math.floor(Number(state.resident.room)/100),state.resident.room);
- const svg=holder.querySelector('svg');if(!svg)return null;
- svg.querySelectorAll('defs,path[marker-end]').forEach(node=>node.remove());
- svg.setAttribute('aria-label',`Sơ đồ tầng minh họa cho phòng ${state.resident.room}, không phải chỉ dẫn thoát nạn thực tế`);
- return svg;
-}
-function renderMapGame(d,r){
- const canvas=el('scMapCanvas'),svg=baseMap();if(!svg){canvas.textContent='Chưa có sơ đồ tương tác.';return}
- canvas.appendChild(svg);
- d.zones.forEach(zone=>{
-  const button=document.createElement('button');button.type='button';button.className='sc-zone';button.dataset.zone=zone.id;button.setAttribute('aria-label','Chọn vị trí '+zone.letter);
-  button.style.left=((zone.x+zone.width/2)/d.viewBox.width*100)+'%';button.style.top=((zone.y+zone.height/2)/d.viewBox.height*100)+'%';button.style.width=(zone.width/d.viewBox.width*100)+'%';button.style.height=(zone.height/d.viewBox.height*100)+'%';
-  const label=document.createElement('span');label.textContent=zone.letter;button.appendChild(label);button.disabled=!!r.feedback;
-  if(r.feedback?.selected===zone.id)button.classList.add(r.feedback.correct?'correct':'wrong');
-  button.addEventListener('click',event=>{event.stopPropagation();answer(zone.id)});canvas.appendChild(button);
- });
- canvas.addEventListener('click',event=>{if(!event.target.closest('button'))answer('unmarked')});
-}
-function shell(body){return `<div class="sc-shell"><header class="sc-head"><span class="eyebrow">FIREPASS SAFETY CHALLENGE</span><h2>Thử thách an toàn</h2><p>${esc(state.owner.building)} · Phòng ${esc(state.resident.room)}${mode==='practice'?' · Chơi lại, không thay đổi hồ sơ đã ký':''}</p></header>${note()}<div id="scStorageError" class="sc-error" role="alert">${esc(storageError)}</div>${body}</div>`}
+function map3D(host,interactive,r){const d=resolveDataset();if(!d)return;FirepassChallengeMap(host,{floor:Math.floor(Number(state.resident.room)/100),room:state.resident.room,zones:d.zones,feedback:r?.feedback,onSelect:answer,interactive})}
+function renderMapGame(d,r){map3D(el('scMapCanvas'),true,r)}
+function shell(body){return `<div class="sc-shell"><header class="sc-head"><span class="eyebrow">FIREPASS SAFETY CHALLENGE</span><h2>Thử thách an toàn</h2></header><div id="scStorageError" class="sc-error" role="alert">${esc(storageError)}</div>${body}<details class="sc-about"><summary>Về mô phỏng này</summary><p>${esc(state.owner.building)} · Phòng ${esc(state.resident.room)}${mode==='practice'?' · Chơi lại, giữ nguyên hồ sơ đã ký':''}. Sơ đồ và vị trí chỉ là minh họa demo, chưa xác minh tại công trình. Kết quả không chứng minh năng lực xử lý hỏa hoạn thực tế.</p></details></div>`}
 function render(){
  const d=resolveDataset();
  if(!d){el('residentChallenge').innerHTML=shell(`<div class="sc-card"><h3>Chưa có dữ liệu thử thách phù hợp</h3><p class="sc-prompt">Tòa nhà/phòng này chưa có sơ đồ được cấu hình cho trò chơi. Không tạo vị trí thiết bị hoặc tuyến thoát nạn thay thế.</p><p class="sc-hint">Cần cấu hình dữ liệu tòa nhà trước khi ghi nhận đủ 3/3 thử thách.</p><div class="sc-actions"><button class="btn light" onclick="navigate('residentMilestone')">Quay lại phần học</button></div></div>`);return}
@@ -76,13 +58,13 @@ function render(){
  if(!contentReady(c,d)){el('residentChallenge').innerHTML=shell(progressHtml(step,false)+`<div class="sc-card"><h3>${esc(c?.title||'Nội dung đang chuẩn bị')}</h3><p class="sc-prompt">[Chờ cấu hình nội dung/đáp án và nguồn PCCC chính thức]</p><p class="sc-hint">Chưa có đáp án được xác minh nên thử thách này chưa mở và chưa được tính hoàn thành.</p><button class="btn light" onclick="navigate('residentMilestone')">Quay lại phần học</button></div>`);return}
  const targetIndex=r.found.length,feedback=r.feedback,correct=feedback?.correct;
  const prompt=c.kind==='map'&&c.targets.length>1?`Hãy chọn ${c.targetLabels[targetIndex]||c.targetLabels.at(-1)} (${Math.min(targetIndex+1,c.targets.length)}/${c.targets.length}).`:c.prompt;
- let interaction=c.kind==='map'?`<p class="sc-hint">Nhấn vị trí trên bản đồ hoặc chọn A–D bên dưới. Trên điện thoại có thể kéo ngang sơ đồ.</p><div class="sc-map-scroll"><div id="scMapCanvas" class="sc-map-canvas"></div></div><div class="sc-keyboard" aria-label="Chọn vị trí bằng nút">${d.zones.map(z=>`<button type="button" class="btn light" data-sc-select="${esc(z.id)}" ${feedback?'disabled':''}>Vị trí ${esc(z.letter)}</button>`).join('')}</div>`:`<div class="sc-options">${c.options.map((option,i)=>`<button type="button" data-sc-select="${esc(option.id)}" class="sc-pick ${feedback?.selected===option.id?(correct?'correct':'wrong'):''}" ${feedback?'disabled':''}>${String.fromCharCode(65+i)}. ${esc(option.label)}</button>`).join('')}</div>`;
+ let interaction=c.kind==='map'?`<div class="sc-map-scroll"><div id="scMapCanvas" class="sc-map-canvas"></div></div>`:`<div class="sc-options">${c.options.map((option,i)=>`<button type="button" data-sc-select="${esc(option.id)}" class="sc-pick ${feedback?.selected===option.id?(correct?'correct':'wrong'):''}" ${feedback?'disabled':''}>${String.fromCharCode(65+i)}. ${esc(option.label)}</button>`).join('')}</div>`;
  const message=feedback?(correct?'✓ Đúng. '+c.correct:'Chưa đúng. '+c.wrong):'';
  const nextLabel=correct?(c.kind==='map'&&!r.completedAt?'Tìm chuông báo cháy →':step===2?'Xem kết quả →':'Tiếp tục thử thách →'):'Thử lại';
- el('residentChallenge').innerHTML=shell(progressHtml(step,false)+`<article class="sc-card"><h3>${esc(c.title)}</h3><p class="sc-prompt">${esc(prompt)}</p>${interaction}<div id="scFeedback" class="sc-feedback ${feedback?(correct?'correct':'wrong'):''}" role="status" tabindex="-1">${esc(message)}</div>${c.kind==='choice'?sourceLink(c):''}<div class="sc-actions"><button type="button" class="btn light" id="scReviewToggle" aria-expanded="false" aria-controls="scReviewPanel">${c.kind==='map'?'Xem lại sơ đồ':'Xem lại nội dung liên quan'}</button>${feedback?`<button type="button" class="btn ${correct?'primary':'light'}" id="scNext">${nextLabel}</button>`:'<button class="btn light" type="button" onclick="navigate(\'residentMilestone\')">Quay lại phần học</button>'}</div><div id="scReviewPanel" class="sc-review" hidden></div></article>`);
+ el('residentChallenge').innerHTML=shell(progressHtml(step,false)+`<article class="sc-card"><h3>${esc(c.title)}</h3><p class="sc-prompt">${esc(prompt)}</p>${interaction}<div id="scFeedback" class="sc-feedback ${feedback?(correct?'correct':'wrong'):''}" role="status" tabindex="-1">${esc(message)}</div>${c.kind==='choice'?sourceLink(c):''}<div class="sc-actions">${c.kind==='choice'?'<button type="button" class="btn light" id="scReviewToggle" aria-expanded="false" aria-controls="scReviewPanel">Xem lại nội dung liên quan</button>':''}${feedback?`<button type="button" class="btn ${correct?'primary':'light'}" id="scNext">${nextLabel}</button>`:'<button class="btn light" type="button" onclick="navigate(\'residentMilestone\')">Quay lại phần học</button>'}</div><div id="scReviewPanel" class="sc-review" hidden></div></article>`);
  if(c.kind==='map')renderMapGame(d,r);
  el('residentChallenge').querySelectorAll('[data-sc-select]').forEach(button=>button.addEventListener('click',()=>answer(button.dataset.scSelect)));
- el('scReviewToggle').addEventListener('click',()=>review(step));if(el('scNext'))el('scNext').addEventListener('click',correct?advance:retry);
+ el('scReviewToggle')?.addEventListener('click',()=>review(step));if(el('scNext'))el('scNext').addEventListener('click',correct?advance:retry);
 }
 function answer(id){
  const d=resolveDataset(),record=state[field()];if(!d||!recordMatches(record,d)||complete(record))return;
@@ -106,7 +88,7 @@ function review(index){
  const d=resolveDataset(),c=d?.challenges[index],panel=el('scReviewPanel');if(!c||!panel)return;
  if(reviewIndex===index&&!panel.hidden){panel.hidden=true;el('scReviewToggle')?.setAttribute('aria-expanded','false');return}
  reviewIndex=index;panel.hidden=false;panel.innerHTML=`<p>${esc(c.review.replaceAll('{floor}',String(Math.floor(Number(state.resident.room)/100))))}</p>${sourceLink(c)}`;
- if(c.kind==='map'){const svg=baseMap();if(svg){const box=document.createElement('div');box.className='sc-map-scroll';const canvas=document.createElement('div');canvas.className='sc-map-canvas';canvas.appendChild(svg);box.appendChild(canvas);panel.appendChild(box)}}
+ if(c.kind==='map'){const box=document.createElement('div');box.className='sc-map-scroll';const canvas=document.createElement('div');canvas.className='sc-map-canvas';box.appendChild(canvas);panel.appendChild(box);map3D(canvas,false)}
  el('scReviewToggle')?.setAttribute('aria-expanded','true');
 }
 function renderResults(d,record){
