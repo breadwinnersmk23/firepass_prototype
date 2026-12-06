@@ -6,7 +6,7 @@ Bản phát triển theo brief V3 (12/2026), dựa trực tiếp trên source le
 
 Không có bước build hoặc dependency để chạy website.
 
-- Giữ `index.html`, `community.js`, `community.css` trong cùng thư mục rồi mở `index.html` bằng Edge/Chrome. Các tính năng nội bộ có thể dùng offline. Không chỉ gửi riêng HTML vì các tính năng mới nằm trong hai tệp đi kèm.
+- Giữ `index.html`, `community.js`, `community.css` và ba tệp `safety-challenge.*` trong cùng thư mục rồi mở `index.html` bằng Edge/Chrome. Các tính năng nội bộ có thể dùng offline. Không chỉ gửi riêng HTML vì các tính năng mới nằm trong các tệp đi kèm.
 - Để chia sẻ trên web, dùng GitHub Pages của repository: **Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save**. Cần quyền quản trị repository để đổi cấu hình Pages.
 - Sau khi push, chờ workflow Pages hoàn tất rồi mở `https://breadwinnersmk23.github.io/firepass_prototype_V2/`. Nếu bản cũ còn trong cache, tải lại trang không dùng cache.
 - GitHub Pages phục vụ website tĩnh, không cung cấp backend. Mỗi trình duyệt có dữ liệu riêng; mở trên máy khác không thấy thông báo/phản ánh vừa tạo.
@@ -17,10 +17,27 @@ Không có bước build hoặc dependency để chạy website.
 - `index.html`: giao diện, tài nguyên nhúng và logic onboarding/hợp đồng/quiz legacy; nạp thêm CSS/JS mới; nhãn phát hành V3.
 - `community.js`: trợ lý demo, thông báo, phản ánh, navbar theo vai trò và dữ liệu mẫu.
 - `community.css`: giao diện các tính năng mới, chuông thông báo, chat nổi và responsive.
+- `safety-challenge-data.js`: dữ liệu thử thách, vùng tương tác trên sơ đồ mẫu và nguồn tình huống; tách khỏi giao diện.
+- `safety-challenge.js`: mini-game, kiểm tra điều kiện vào bước ký, lưu kết quả và chế độ chơi lại.
+- `safety-challenge.css`: giao diện mini-game theo theme hiện có, hỗ trợ bàn phím và màn hình nhỏ.
 - `tests/community.test.cjs`: acceptance/regression test bằng Playwright + Microsoft Edge.
+- `tests/safety-challenge.test.cjs`: kiểm thử toàn bộ mini-game và tích hợp hồ sơ cư dân.
 - `README_V4.txt`: tài liệu lịch sử của phiên bản cũ, không dùng để suy ra flow hiện hành.
 
 ## Hướng dẫn kiểm thử
+
+### Safety Challenge — Thử thách an toàn
+
+1. Hoàn thành ba learning modules và micro-quiz như trước → **Bắt đầu Safety Challenge** → ba thử thách → kết quả 3/3 → xác nhận và ký. Luồng mới yêu cầu đủ bài học và thử thách trước bước xác nhận.
+2. Nhấn vị trí cầu thang trên sơ đồ, sau đó tìm lần lượt bình chữa cháy và chuông báo cháy; có các nút A–D thay thế để dùng bàn phím. Trên mobile có thể kéo ngang sơ đồ, vùng nhấn tối thiểu 44 px.
+3. Chọn hành động trong tình huống giả định. Nội dung được đối chiếu với [hướng dẫn thoát nạn của Bộ Công an](https://bocongan.gov.vn/chinh-sach-phap-luat/chi-tiet-cau-hoi/c6bbdb1f-6a1c-49d5-9e5d-36b901a16885) ngày 06/12/2026; có link nguồn ngay trong thử thách.
+4. Trả lời sai → giải thích → **Thử lại**; trả lời đúng → tiếp tục. Có tiến độ 1/3–3/3, số lần chọn và nút xem lại sơ đồ/nội dung liên quan. Khoảng 30–60 giây là thời lượng thiết kế, không có bộ đếm ép thời gian.
+5. Tải lại giữa chừng giữ tiến độ trên cùng trình duyệt. Kết quả onboarding và lượt chơi lại lưu riêng trong state `firepass_round2_v4`: `safetyChallenge`, `safetyChallengePractice`; `challengeEnrollmentActive` xác định lượt onboarding mới. Khi ký, bản tóm tắt kết quả được chụp vào `residentAcknowledgementSnapshot.safetyChallenge`.
+6. Chơi lại không ghi đè kết quả đã ký. Hồ sơ cư dân cũ vẫn mở được, không bắt học hoặc ký lại; có thể tự chọn thử thách từ hồ sơ.
+
+Sơ đồ Sunrise Apartment và vị trí thiết bị kế thừa từ source **chỉ là dữ liệu demo chưa xác minh thực địa**. Mini-game bỏ đường tuyến vẽ sẵn, không tạo tuyến thoát hiểm thay thế. Hoàn thành game không chứng minh năng lực xử lý hỏa hoạn thực tế.
+
+Cấu hình trong `safety-challenge-data.js` gồm tòa nhà, tầng/phòng, `revision`, vùng nhấn và ba thử thách. Khi thay cấu hình, tăng revision để tránh dùng lại kết quả khác dữ liệu. Tòa nhà/phòng chưa cấu hình hoặc tình huống thiếu nguồn/đáp án được xác minh hiển thị placeholder và không được ghi nhận đủ 3/3. Công trình thật cần sơ đồ đã kiểm tra và map adapter phù hợp; không chuyển dữ liệu demo thành hướng dẫn thực tế bằng cách chỉ đổi tên tòa nhà.
 
 ### Thông báo hai chiều
 
@@ -77,8 +94,11 @@ Cần Node.js, Playwright và Microsoft Edge trong môi trường phát triển.
 
 ```powershell
 node tests/community.test.cjs
+node tests/safety-challenge.test.cjs
 ```
 
-Nếu dùng bộ runtime có sẵn của Codex, đặt `NODE_PATH` tới thư mục `dependencies/node/node_modules` của runtime rồi chạy lệnh trên. Test lưu ảnh desktop/mobile vào `%TEMP%/firepass-v3-qa`.
+Nếu dùng bộ runtime có sẵn của Codex, đặt `NODE_PATH` tới thư mục `dependencies/node/node_modules` của runtime rồi chạy lệnh trên. Test lưu ảnh desktop/mobile vào `%TEMP%/firepass-v3-qa` và `%TEMP%/firepass-safety-challenge-qa`.
+
+Test Safety Challenge bao phủ cả ba thử thách, trả lời sai/thử lại, hai thiết bị, bàn phím/cảm ứng, lưu qua reload, chặn bỏ qua bước học/game, ký và lưu kết quả, chơi lại giữ hồ sơ, hồ sơ legacy, thiếu nguồn/dữ liệu, lỗi storage và responsive 360–1440 px.
 
 Test bao phủ: trợ lý/thiếu dữ liệu/khẩn cấp, đăng và gỡ thông báo, bản nháp, targeting tầng/phòng, lượt mở/RSVP, ảnh phản ánh, cập nhật hai chiều, lưu qua reload, kênh chính thức/tel intent, luồng ký/quiz cũ, responsive và lỗi storage. Kiểm tra `tel:` không thay thế kiểm tra ứng dụng quay số trên điện thoại thật.
