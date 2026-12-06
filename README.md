@@ -124,3 +124,5 @@ Test bao phủ: trợ lý/thiếu dữ liệu/khẩn cấp, đăng và gỡ thô
 Test game cho bé bao phủ navbar theo vai trò, tải ảnh thật dạng PNG, ba câu hỏi, sai/thử lại, điểm lần đầu, sao, chơi lại, kết quả chỉ còn nút chơi lại, không cấp điểm onboarding, bàn phím/cảm ứng, responsive 360–1440px, offline và lỗi ảnh.
 
 Navbar đã bỏ nhãn BẢN DEMO V3 trên toàn bộ trang; nút Thông báo và Hồ sơ thu gọn, giữ chữ trên một dòng ở desktop.
+
+Lời nhắc chọn ảnh của game được làm nổi bật ngay dưới câu hỏi; dòng ghi chú demo cuối trang đã bỏ khỏi toàn bộ màn hình game. Thông tin ảnh minh họa vẫn được ghi trong tài liệu assets.
