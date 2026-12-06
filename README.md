@@ -6,7 +6,7 @@ Bản phát triển theo brief V3 (12/2026), dựa trực tiếp trên source le
 
 Không có bước build hoặc dependency để chạy website.
 
-- Giữ `index.html`, `community.js`, `community.css` và các tệp `safety-challenge.js`, `safety-challenge-data.js`, `safety-challenge-map.js`, `safety-challenge.css` trong cùng thư mục rồi mở `index.html` bằng Edge/Chrome. Các tính năng nội bộ có thể dùng offline. Không chỉ gửi riêng HTML vì các tính năng mới nằm trong các tệp đi kèm.
+- Giữ `index.html`, `community.js`, `community.css` và các tệp `safety-challenge.js`, `safety-challenge-data.js`, `safety-challenge-map.js`, `safety-challenge.css` cùng `kids-game.js`, `kids-game-data.js`, `kids-game.css` và thư mục `assets/kids-game/`, rồi mở `index.html` bằng Edge/Chrome. Các tính năng nội bộ có thể dùng offline. Không chỉ gửi riêng HTML vì các tính năng mới nằm trong các tệp đi kèm.
 - Để chia sẻ trên web, dùng GitHub Pages của repository: **Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save**. Cần quyền quản trị repository để đổi cấu hình Pages.
 - Sau khi push, chờ workflow Pages hoàn tất rồi mở `https://breadwinnersmk23.github.io/firepass_prototype_V2/`. Nếu bản cũ còn trong cache, tải lại trang không dùng cache.
 - GitHub Pages phục vụ website tĩnh, không cung cấp backend. Mỗi trình duyệt có dữ liệu riêng; mở trên máy khác không thấy thông báo/phản ánh vừa tạo.
@@ -23,9 +23,25 @@ Không có bước build hoặc dependency để chạy website.
 - `safety-challenge-map.js`: dựng hình 3D low-poly từ hình học x/y/z, chiếu lên SVG; có kéo xoay góc nhìn và điểm tương tác trực tiếp, không cần engine/CDN.
 - `tests/community.test.cjs`: acceptance/regression test bằng Playwright + Microsoft Edge.
 - `tests/safety-challenge.test.cjs`: kiểm thử toàn bộ mini-game và tích hợp hồ sơ cư dân.
+- `kids-game-data.js`: dữ liệu ba câu hỏi và đường dẫn/alt ảnh, tách khỏi giao diện.
+- `kids-game.js`, `kids-game.css`: trang trò chơi nhận biết cho bé, dùng HTML/CSS/JS đơn giản.
+- `assets/kids-game/`: ba PNG minh họa demo và README ghi nguồn tạo/prompt/cách thay ảnh.
+- `tests/kids-game.test.cjs`: acceptance test cho game nhận biết hình ảnh.
 - `README_V4.txt`: tài liệu lịch sử của phiên bản cũ, không dùng để suy ra flow hiện hành.
 
 ## Hướng dẫn kiểm thử
+
+### Trò chơi cho bé
+
+Navbar cư dân → **Trò chơi** → **Bé tìm đúng biển báo an toàn**. Navbar ban quản lý và public giữ nguyên. Ba câu nhận biết: biển EXIT, bình chữa cháy, chuông báo cháy tròn màu đỏ. Mỗi câu có ba thẻ PNG lớn, chọn trực tiếp bằng chuột/cảm ứng hoặc Tab và Enter/Space.
+
+Sai → **Chưa đúng, thử lại nhé 😊**; được thử lại ngay, chưa mở bước tiếp theo. Đúng → **Chính xác! Giỏi quá 🎉** → **Câu tiếp theo** (câu cuối là **Xem kết quả**). Kết thúc có điểm X/3, sao, chơi lại và xem lại kiến thức. Điểm/sao tính theo lần chọn đầu tiên, ghi rõ trên màn hình kết quả; thử lại vẫn phải tìm ra hình đúng trước khi tiếp tục.
+
+Nút **Xem lại kiến thức an toàn** dùng navigation sẵn có: hồ sơ đã ký mở residentQuick, cư dân chưa hoàn thành mở residentIntro. Đây là game tùy chọn, không tăng microComplete, không tính Safety Challenge và không thay đổi chữ ký/hồ sơ. Lượt chơi chỉ giữ trong bộ nhớ khi chuyển trang, tải lại trang sẽ bắt đầu từ câu 1; không thu thập thêm dữ liệu trẻ em.
+
+**Ảnh placeholder:** cả ba ảnh trong assets/kids-game/ — exit-sign.png, extinguisher.png, fire-alarm-bell.png — là ảnh minh họa AI tạo bằng công cụ imagegen tích hợp, chưa phải ảnh của tòa nhà. Không có icon line làm đáp án. Hướng dẫn thay ảnh và bộ prompt lưu tại [assets/kids-game/README.md](assets/kids-game/README.md). Khi ảnh không tải được, trang thông báo lỗi và khóa lựa chọn thay vì cho đoán bằng chữ.
+
+Game chỉ giúp nhận biết hình ảnh; không dạy thao tác thiết bị, không thay thế đào tạo an toàn PCCC. Không có dependency hoặc game engine mới.
 
 ### Safety Challenge — Thử thách an toàn
 
@@ -96,10 +112,13 @@ Cần Node.js, Playwright và Microsoft Edge trong môi trường phát triển.
 ```powershell
 node tests/community.test.cjs
 node tests/safety-challenge.test.cjs
+node tests/kids-game.test.cjs
 ```
 
-Nếu dùng bộ runtime có sẵn của Codex, đặt `NODE_PATH` tới thư mục `dependencies/node/node_modules` của runtime rồi chạy lệnh trên. Test lưu ảnh desktop/mobile vào `%TEMP%/firepass-v3-qa` và `%TEMP%/firepass-safety-challenge-qa`.
+Nếu dùng bộ runtime có sẵn của Codex, đặt `NODE_PATH` tới thư mục `dependencies/node/node_modules` của runtime rồi chạy lệnh trên. Test lưu ảnh desktop/mobile vào `%TEMP%/firepass-v3-qa` và `%TEMP%/firepass-safety-challenge-qa`; game cho bé lưu ảnh vào `%TEMP%/firepass-kids-game-qa`.
 
 Test Safety Challenge bao phủ cả ba thử thách, trả lời sai/thử lại, hai thiết bị, kéo xoay không tạo câu trả lời, giao diện thu gọn, bàn phím/cảm ứng, lưu qua reload, chặn bỏ qua bước học/game, ký và lưu kết quả, chơi lại giữ hồ sơ, hồ sơ legacy, thiếu nguồn/dữ liệu, lỗi storage và responsive 360–1440 px.
 
 Test bao phủ: trợ lý/thiếu dữ liệu/khẩn cấp, đăng và gỡ thông báo, bản nháp, targeting tầng/phòng, lượt mở/RSVP, ảnh phản ánh, cập nhật hai chiều, lưu qua reload, kênh chính thức/tel intent, luồng ký/quiz cũ, responsive và lỗi storage. Kiểm tra `tel:` không thay thế kiểm tra ứng dụng quay số trên điện thoại thật.
+
+Test game cho bé bao phủ navbar theo vai trò, tải ảnh thật dạng PNG, ba câu hỏi, sai/thử lại, điểm lần đầu, sao, chơi lại, liên kết xem lại theo trạng thái ký, không cấp điểm onboarding, bàn phím/cảm ứng, responsive 360–1440px, offline và lỗi ảnh.

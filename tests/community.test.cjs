@@ -13,7 +13,7 @@ const KEY='firepass_community_v3';
  const server=http.createServer((req,res)=>{
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname),file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));
   if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
-  fs.readFile(file,(error,data)=>{if(error){res.writeHead(404);res.end();return}res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8');res.end(data)});
+  fs.readFile(file,(error,data)=>{if(error){res.writeHead(404);res.end();return}res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':file.endsWith('.png')?'image/png':'text/html; charset=utf-8');res.end(data)});
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url=`http://127.0.0.1:${server.address().port}/`;
@@ -40,7 +40,7 @@ const KEY='firepass_community_v3';
   await page.locator('#mainNav').getByRole('button',{name:'Tiếp nhận phản ánh',exact:true}).click();assert.equal(await screen().getAttribute('id'),'ownerReports');
   for(const id of ['residentQuick','residentIntro']){if(id==='residentQuick')await page.evaluate(()=>{state.residentSignedAt='demo-complete'});await go(id);assert.equal(await screen().getByRole('button',{name:'Không gian cư dân',exact:true}).count(),0);assert.equal(await screen().getByRole('button',{name:'Thông báo PCCC',exact:true}).count(),0);assert.equal(await screen().getByRole('button',{name:'Báo cáo an toàn',exact:true}).count(),0)}
   await page.evaluate(()=>{state.residentSignedAt=null});await go('residentCommunity');
-  assert.deepEqual(await page.locator('#mainNav button').allTextContents(),['Trang chủ','Cư dân','Thông tin an toàn','Bảng tin tòa nhà','Phản ánh','Tin tức PCCC']);
+  assert.deepEqual(await page.locator('#mainNav button').allTextContents(),['Trang chủ','Cư dân','Thông tin an toàn','Trò chơi','Bảng tin tòa nhà','Phản ánh','Tin tức PCCC']);
   await page.locator('#mainNav').getByRole('button',{name:'Phản ánh',exact:true}).click();assert.equal(await screen().getAttribute('id'),'residentSafety');
   await go('landing');assert.equal(await page.locator('#mainNav').getByRole('button',{name:'Hỗ trợ',exact:true}).count(),1);
   passed('requested demo clutter removed, role navigation renamed and public navigation preserved');
@@ -117,7 +117,7 @@ const KEY='firepass_community_v3';
   await page.evaluate(()=>FPC.ask('<img src=x onerror=alert(1)>'));assert.equal(await page.locator('#fp3ChatLog img').count(),0);await page.keyboard.press('Escape');
   await go('ownerDashboard');await page.screenshot({path:path.join(output,'owner-desktop.png'),fullPage:true});
   // All new routes with appropriate selected details and viewports; no horizontal overflow.
-  const routes=['ownerDashboard','ownerAnnouncements','ownerAnnouncementEdit','ownerReports','residentCommunity','residentAnnouncements','residentSafety','residentReportForm','residentReports','residentOfficial'];
+  const routes=['ownerDashboard','ownerAnnouncements','ownerAnnouncementEdit','ownerReports','residentCommunity','residentGames','residentAnnouncements','residentSafety','residentReportForm','residentReports','residentOfficial'];
   for(const width of [1440,1280,1200,1181,1180,1024,768,390,360]){
    await page.setViewportSize({width,height:900});
    for(const id of routes){await go(id);const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(dimensions.scroll<=dimensions.width+1,`${id} overflow at ${width}: ${dimensions.scroll}`)}
