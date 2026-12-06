@@ -20,7 +20,7 @@ const output=path.join(os.tmpdir(),'firepass-safety-challenge-qa');
  try{
   const page=await fresh();
   await page.evaluate(()=>navigate('residentDocument'));assert.equal(await current(page).getAttribute('id'),'residentMap');assert.equal(await page.evaluate(()=>state.residentSignedAt),null);pass('acknowledgement cannot bypass learning prerequisites');
-  await ready(page);
+  await ready(page);assert.equal(await page.locator('.sc-zone[data-zone="stairs"] svg').count(),1);assert.equal(await page.locator('.sc-zone[data-zone="hallway"] svg').count(),1);assert.equal(await page.locator('.sc-zone[data-zone="stairs"]').innerText(),'');
   assert.match(await page.locator('#scProgressText').innerText(),/1\/3/);assert.equal(await page.locator('.sc-keyboard').count(),0);assert.equal(await page.locator('#scReviewToggle').count(),0);assert.equal(await page.locator('.sc-about').getAttribute('open'),null);await page.locator('.sc-about summary').click();assert.match(await current(page).innerText(),/chưa xác minh/);await page.locator('.sc-about summary').click();assert.equal(await page.locator('#scMapCanvas path[marker-end]').count(),0);
   await choose(page,'hallway');assert.match(await page.locator('#scFeedback').innerText(),/Chưa đúng/);assert.equal(await page.evaluate(()=>state.safetyChallenge.results[0].attempts),1);assert.equal(await page.locator('#scNext').innerText(),'Thử lại');await next(page);
   const target=page.locator('.sc-zone[data-zone="stairs"]');await target.focus();await page.keyboard.press('Enter');assert.match(await page.locator('#scFeedback').innerText(),/Đúng/);assert.equal(await page.evaluate(()=>state.safetyChallenge.results[0].attempts),2);await next(page);

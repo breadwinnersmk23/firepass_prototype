@@ -30,7 +30,7 @@ Không có bước build hoặc dependency để chạy website.
 ### Safety Challenge — Thử thách an toàn
 
 1. Hoàn thành ba learning modules và micro-quiz như trước → **Bắt đầu Safety Challenge** → ba thử thách → kết quả 3/3 → xác nhận và ký. Luồng mới yêu cầu đủ bài học và thử thách trước bước xác nhận.
-2. Nhấn vị trí cầu thang trên mô hình tầng 3D nhìn chéo, sau đó tìm lần lượt bình chữa cháy và chuông báo cháy. Kéo nền để xoay góc nhìn; Tab và Enter/Space chọn trực tiếp các điểm trên mô hình. Không còn hàng nút A–D hoặc nút xem lại bản đồ trùng lặp. Mô hình tự thu theo màn hình, điểm nhấn tối thiểu 44 px.
+2. Nhấn vị trí cầu thang trên mô hình tầng 3D nhìn chéo, sau đó tìm lần lượt bình chữa cháy và chuông báo cháy. Kéo nền để xoay góc nhìn; Tab và Enter/Space chọn trực tiếp các điểm trên mô hình. Không còn hàng nút A–D hoặc nút xem lại bản đồ trùng lặp. Mô hình tự thu theo màn hình, điểm nhấn tối thiểu 44 px. Biểu tượng cầu thang/hành lang đặt lệch khỏi vật thể, có đường nối tới vị trí chọn để không che mô hình.
 3. Chọn hành động trong tình huống giả định. Nội dung được đối chiếu với [hướng dẫn thoát nạn của Bộ Công an](https://bocongan.gov.vn/chinh-sach-phap-luat/chi-tiet-cau-hoi/c6bbdb1f-6a1c-49d5-9e5d-36b901a16885) ngày 06/12/2026; có link nguồn ngay trong thử thách.
 4. Trả lời sai → giải thích → **Thử lại**; trả lời đúng → tiếp tục. Có tiến độ 1/3–3/3, số lần chọn và nút xem lại sơ đồ/nội dung liên quan. Khoảng 30–60 giây là thời lượng thiết kế, không có bộ đếm ép thời gian. Phần thông tin dài phía trên được chuyển vào mục thu gọn **Về mô phỏng này**; nhãn demo ngắn nằm ngay trên mô hình.
 5. Tải lại giữa chừng giữ tiến độ trên cùng trình duyệt. Kết quả onboarding và lượt chơi lại lưu riêng trong state `firepass_round2_v4`: `safetyChallenge`, `safetyChallengePractice`; `challengeEnrollmentActive` xác định lượt onboarding mới. Khi ký, bản tóm tắt kết quả được chụp vào `residentAcknowledgementSnapshot.safetyChallenge`.
@@ -46,7 +46,7 @@ Cấu hình trong `safety-challenge-data.js` gồm tòa nhà, tầng/phòng, `re
 2. Chọn **Quản lý thông báo** → **Tạo thông báo**; nhập tiêu đề, nội dung, lịch/địa điểm nếu có và đối tượng nhận (toàn bộ/theo tầng/theo phòng).
 3. **Lưu bản nháp** chưa hiển thị cho cư dân. **Đăng thông báo** chỉ đăng trong dữ liệu demo. Tệp đính kèm chỉ lưu tên.
 4. Nhấn logo FIREPASS để về trang chủ → **Cư dân tòa nhà** → **Bảng tin tòa nhà** trên navbar; mở chi tiết. Lượt mở chỉ tính một lần cho mỗi phòng demo.
-5. Cư dân chọn **Sẽ tham gia** → hiển thị **Đã xác nhận tham gia**, giữ lựa chọn khi tải lại trang. Chuyển lại ban quản lý và mở chi tiết để xem số lượt mở, xác nhận sẽ tham gia. Đây không phải điểm danh hoặc bằng chứng đã hiểu nội dung.
+5. Cư dân chọn **Sẽ tham gia** → mở popup **Đã xác nhận tham gia** sau khi lưu thành công; đóng bằng **Đã hiểu** hoặc Escape. Không còn đoạn xác nhận trùng trong khối nội dung; nút giữ trạng thái đã chọn khi mở lại thông báo. Chuyển lại ban quản lý và mở chi tiết để xem số lượt mở, xác nhận sẽ tham gia. Đây không phải điểm danh hoặc bằng chứng đã hiểu nội dung.
 6. Owner có thể chỉnh sửa, chuyển về nháp hoặc gỡ. Thông báo đã gỡ vẫn được giữ trong danh sách Owner, không còn hiển thị cho Resident.
 7. Để thử phòng khác, dùng màn hình bắt đầu cư dân hiện có và chọn phòng (ví dụ 403 hoặc 608). Đây là chọn danh tính demo, không phải đăng nhập thực.
 

@@ -12,3 +12,5 @@
 
 .sc-model-stage .sc-zone[data-zone="extinguisher"]{margin-top:-20px}.sc-model-stage .sc-zone[data-zone="alarm"]{margin-top:20px}
 @media(max-width:640px){.sc-model-bar{padding:12px;flex-wrap:wrap;gap:5px}.sc-model-bar>span:last-child{font-size:11px}.sc-model-stage{margin:30px 0}.sc-model-stage .sc-zone{width:44px;height:44px}.sc-model-stage .sc-zone span{font-size:20px}}
+
+.sc-model-stage .sc-zone[data-zone="stairs"],.sc-model-stage .sc-zone[data-zone="hallway"],.sc-model-stage .sc-zone[data-zone="extinguisher"]{margin-top:-60px}.sc-model-stage .sc-zone[data-zone="alarm"]{margin-top:60px}.sc-model-stage .sc-zone::after{content:"";position:absolute;width:1px;height:37px;top:100%;left:50%;background:#8A99A5;pointer-events:none}.sc-model-stage .sc-zone[data-zone="alarm"]::after{top:auto;bottom:100%}.sc-model-stage .sc-zone span svg{display:block;width:23px;height:23px}.sc-model-stage .sc-zone{background:#FFFFFFC9;box-shadow:0 2px 8px #28313E20}

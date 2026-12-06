@@ -56,7 +56,7 @@ window.FirepassChallengeMap=function(host,{floor,room,zones,feedback,onSelect,in
    const names={stairs:'Cầu thang',hallway:'Hành lang',extinguisher:'Bình chữa cháy',alarm:'Chuông báo cháy'};
    button.setAttribute('aria-label',names[zone.id]||'Chọn vị trí');button.title=names[zone.id]||'Chọn vị trí';button.disabled=!!feedback;
    button.style.left=(point[0]/W*100)+'%';button.style.top=(point[1]/H*100)+'%';
-   button.innerHTML='<span aria-hidden="true">'+({stairs:'↗',hallway:'⌖',extinguisher:'🧯',alarm:'🔔'}[zone.id]||'⌖')+'</span>';
+   button.innerHTML='<span aria-hidden="true">'+({stairs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h6v-6h6V9h6V3M3 15 18 3"/></svg>',hallway:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3v18l6-6h6l6 6V3l-6 6H9ZM9 9v6m6-6v6M3 3l6 6m6 0 6-6"/></svg>',extinguisher:'🧯',alarm:'🔔'}[zone.id]||'⌖')+'</span>';
    if(feedback?.selected===zone.id)button.classList.add(feedback.correct?'correct':'wrong');
    button.addEventListener('click',e=>{e.stopPropagation();if(!moved||e.detail===0)onSelect(zone.id)});stage.appendChild(button);
   });

@@ -28,3 +28,5 @@
 .fp3-source{display:block;margin-top:10px;color:#1D4ED8;font-size:12px;line-height:1.5;text-decoration:underline;white-space:normal}.fp3-source:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 .fp3-quick-actions>a,.fp3-quick-actions>button{pointer-events:auto}#main{padding-bottom:160px}
+
+.fp3-confirm-dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-radius:20px;padding:30px;text-align:center;color:var(--dark);box-shadow:0 24px 80px #17203335}.fp3-confirm-dialog::backdrop{background:#17203380}.fp3-confirm-dialog h2{font-size:23px;margin:16px 0 10px}.fp3-confirm-dialog p{color:var(--muted);line-height:1.6}.fp3-confirm-icon{display:grid;place-items:center;width:60px;height:60px;margin:auto;border-radius:50%;background:#EAF7EF;color:#176F3D;font-size:32px}.fp3-confirm-dialog .btn{width:100%;margin-top:12px;min-height:44px}
