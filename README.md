@@ -35,9 +35,9 @@ Không có bước build hoặc dependency để chạy website.
 
 Navbar cư dân → **Trò chơi** → **Bé tìm đúng biển báo an toàn**. Navbar ban quản lý và public giữ nguyên. Ba câu nhận biết: biển EXIT, bình chữa cháy, chuông báo cháy tròn màu đỏ. Mỗi câu có ba thẻ PNG lớn, chọn trực tiếp bằng chuột/cảm ứng hoặc Tab và Enter/Space.
 
-Sai → **Chưa đúng, thử lại nhé 😊**; được thử lại ngay, chưa mở bước tiếp theo. Đúng → **Chính xác! Giỏi quá 🎉** → **Câu tiếp theo** (câu cuối là **Xem kết quả**). Kết thúc có điểm X/3, sao, chơi lại và xem lại kiến thức. Điểm/sao tính theo lần chọn đầu tiên, ghi rõ trên màn hình kết quả; thử lại vẫn phải tìm ra hình đúng trước khi tiếp tục.
+Sai → **Chưa đúng, thử lại nhé 😊**; được thử lại ngay, chưa mở bước tiếp theo. Đúng → **Chính xác! Giỏi quá 🎉** → **Câu tiếp theo** (câu cuối là **Xem kết quả**). Kết thúc có điểm X/3, sao và nút chơi lại. Điểm/sao tính theo lần chọn đầu tiên, ghi rõ trên màn hình kết quả; thử lại vẫn phải tìm ra hình đúng trước khi tiếp tục.
 
-Nút **Xem lại kiến thức an toàn** dùng navigation sẵn có: hồ sơ đã ký mở residentQuick, cư dân chưa hoàn thành mở residentIntro. Đây là game tùy chọn, không tăng microComplete, không tính Safety Challenge và không thay đổi chữ ký/hồ sơ. Lượt chơi chỉ giữ trong bộ nhớ khi chuyển trang, tải lại trang sẽ bắt đầu từ câu 1; không thu thập thêm dữ liệu trẻ em.
+Đã bỏ nút **Xem lại kiến thức an toàn** trên kết quả trò chơi theo yêu cầu tinh gọn giao diện. Nội dung an toàn vẫn truy cập từ navbar cư dân. Game tùy chọn không tăng microComplete, không tính Safety Challenge và không thay đổi chữ ký/hồ sơ. Lượt chơi giữ trong bộ nhớ khi chuyển trang; tải lại bắt đầu từ câu 1.
 
 **Ảnh placeholder:** cả ba ảnh trong assets/kids-game/ — exit-sign.png, extinguisher.png, fire-alarm-bell.png — là ảnh minh họa AI tạo bằng công cụ imagegen tích hợp, chưa phải ảnh của tòa nhà. Không có icon line làm đáp án. Hướng dẫn thay ảnh và bộ prompt lưu tại [assets/kids-game/README.md](assets/kids-game/README.md). Khi ảnh không tải được, trang thông báo lỗi và khóa lựa chọn thay vì cho đoán bằng chữ.
 
@@ -121,4 +121,6 @@ Test Safety Challenge bao phủ cả ba thử thách, trả lời sai/thử lạ
 
 Test bao phủ: trợ lý/thiếu dữ liệu/khẩn cấp, đăng và gỡ thông báo, bản nháp, targeting tầng/phòng, lượt mở/RSVP, ảnh phản ánh, cập nhật hai chiều, lưu qua reload, kênh chính thức/tel intent, luồng ký/quiz cũ, responsive và lỗi storage. Kiểm tra `tel:` không thay thế kiểm tra ứng dụng quay số trên điện thoại thật.
 
-Test game cho bé bao phủ navbar theo vai trò, tải ảnh thật dạng PNG, ba câu hỏi, sai/thử lại, điểm lần đầu, sao, chơi lại, liên kết xem lại theo trạng thái ký, không cấp điểm onboarding, bàn phím/cảm ứng, responsive 360–1440px, offline và lỗi ảnh.
+Test game cho bé bao phủ navbar theo vai trò, tải ảnh thật dạng PNG, ba câu hỏi, sai/thử lại, điểm lần đầu, sao, chơi lại, kết quả chỉ còn nút chơi lại, không cấp điểm onboarding, bàn phím/cảm ứng, responsive 360–1440px, offline và lỗi ảnh.
+
+Navbar đã bỏ nhãn BẢN DEMO V3 trên toàn bộ trang; nút Thông báo và Hồ sơ thu gọn, giữ chữ trên một dòng ở desktop.

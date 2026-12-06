@@ -23,9 +23,8 @@
  }
  function renderResult(){
   const score=data.questions.filter((q,i)=>answers[i]?.firstChoice===q.correct).length;
-  section.innerHTML=shell(`<div class="kg-result"><div class="kg-stars" aria-label="${score} trên 3 sao">${'⭐'.repeat(score)}${'☆'.repeat(3-score)}</div><h4 class="kg-question" tabindex="-1" data-kg-heading>Bé đã hoàn thành trò chơi!</h4><p class="kg-score">Số câu đúng: ${score}/3</p><p class="kg-tip">Tính theo lần chọn đầu tiên. Bé đã tìm ra cả ba hình rồi! 🎉</p><div class="kg-actions"><button type="button" class="btn primary" id="kgReplay">Chơi lại</button><button type="button" class="btn light" id="kgReview">Xem lại kiến thức an toàn</button></div></div>`);
+  section.innerHTML=shell(`<div class="kg-result"><div class="kg-stars" aria-label="${score} trên 3 sao">${'⭐'.repeat(score)}${'☆'.repeat(3-score)}</div><h4 class="kg-question" tabindex="-1" data-kg-heading>Bé đã hoàn thành trò chơi!</h4><p class="kg-score">Số câu đúng: ${score}/3</p><p class="kg-tip">Tính theo lần chọn đầu tiên. Bé đã tìm ra cả ba hình rồi! 🎉</p><div class="kg-actions"><button type="button" class="btn primary" id="kgReplay">Chơi lại</button></div></div>`);
   document.getElementById('kgReplay').addEventListener('click',()=>{step=0;answers=[];feedback=null;finished=false;render();focusHeading()});
-  document.getElementById('kgReview').addEventListener('click',()=>FPC.openSafetyInfo());
  }
  const previousNavigate=navigate;
  navigate=function(id,accountRole){previousNavigate(id,accountRole);if(state.screen==='residentGames')render()};

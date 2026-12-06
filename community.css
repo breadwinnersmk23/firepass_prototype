@@ -30,3 +30,7 @@
 .fp3-quick-actions>a,.fp3-quick-actions>button{pointer-events:auto}#main{padding-bottom:160px}
 
 .fp3-confirm-dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-radius:20px;padding:30px;text-align:center;color:var(--dark);box-shadow:0 24px 80px #17203335}.fp3-confirm-dialog::backdrop{background:#17203380}.fp3-confirm-dialog h2{font-size:23px;margin:16px 0 10px}.fp3-confirm-dialog p{color:var(--muted);line-height:1.6}.fp3-confirm-icon{display:grid;place-items:center;width:60px;height:60px;margin:auto;border-radius:50%;background:#EAF7EF;color:#176F3D;font-size:32px}.fp3-confirm-dialog .btn{width:100%;margin-top:12px;min-height:44px}
+
+/* Keep account actions compact and on one line; leave the main links readable. */
+.topbar .brand,.topbar .navright{flex-shrink:0}.topbar .account-btn{font-size:13px;line-height:1.2;padding:8px 10px;gap:6px;min-height:40px;white-space:nowrap;flex-shrink:0}.topbar .account-caption{white-space:nowrap}.topbar .fp3-bell{padding:7px 9px;min-height:40px;white-space:nowrap;flex-shrink:0;gap:5px}.topbar .fp3-bell-text{font-size:12px;white-space:nowrap}.topbar .fp3-count{font-size:10px;padding:2px 5px}.topbar .navright{gap:7px}.topbar .topnav{min-width:0}.topbar .topnav button{flex-shrink:0}
+@media(max-width:640px){.topbar .account-btn,.topbar .fp3-bell{min-height:44px;min-width:44px;justify-content:center}.topbar .navright{gap:5px}}
