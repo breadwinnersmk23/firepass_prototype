@@ -14,8 +14,6 @@
 /* Keep emergency calling separate from the assistant, and reserve space for both. */
 .fp3-quick-actions{pointer-events:none;position:fixed;right:22px;bottom:22px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fp3-quick-actions .fp3-chat-launch{position:static;right:auto;bottom:auto}
-.fp3-call114{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:2px solid var(--red);border-radius:28px;background:white;color:#B42318;font-size:16px;font-weight:850;text-decoration:none;box-shadow:0 6px 22px #17203320}
-.fp3-call114:hover{background:#FFF0F0}.fp3-call114:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
 .fp3-chat{bottom:150px;height:min(650px,calc(100dvh - 174px))}
 @media(min-width:981px) and (max-width:1180px){
  .fp3-context-nav .mobile-menu-button{display:inline-flex;order:2;margin-left:auto}

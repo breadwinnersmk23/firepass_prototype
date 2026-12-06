@@ -46,7 +46,7 @@ Cấu hình trong `safety-challenge-data.js` gồm tòa nhà, tầng/phòng, `re
 2. Chọn **Quản lý thông báo** → **Tạo thông báo**; nhập tiêu đề, nội dung, lịch/địa điểm nếu có và đối tượng nhận (toàn bộ/theo tầng/theo phòng).
 3. **Lưu bản nháp** chưa hiển thị cho cư dân. **Đăng thông báo** chỉ đăng trong dữ liệu demo. Tệp đính kèm chỉ lưu tên.
 4. Nhấn logo FIREPASS để về trang chủ → **Cư dân tòa nhà** → **Bảng tin tòa nhà** trên navbar; mở chi tiết. Lượt mở chỉ tính một lần cho mỗi phòng demo.
-5. Chuyển lại ban quản lý và mở chi tiết để xem số lượt mở, lựa chọn dự kiến tham gia. Đây không phải điểm danh hoặc bằng chứng đã hiểu nội dung.
+5. Cư dân chọn **Sẽ tham gia** → hiển thị **Đã xác nhận tham gia**, giữ lựa chọn khi tải lại trang. Chuyển lại ban quản lý và mở chi tiết để xem số lượt mở, xác nhận sẽ tham gia. Đây không phải điểm danh hoặc bằng chứng đã hiểu nội dung.
 6. Owner có thể chỉnh sửa, chuyển về nháp hoặc gỡ. Thông báo đã gỡ vẫn được giữ trong danh sách Owner, không còn hiển thị cho Resident.
 7. Để thử phòng khác, dùng màn hình bắt đầu cư dân hiện có và chọn phòng (ví dụ 403 hoặc 608). Đây là chọn danh tính demo, không phải đăng nhập thực.
 
@@ -66,7 +66,7 @@ Cấu hình trong `safety-challenge-data.js` gồm tòa nhà, tầng/phòng, `re
 - Sơ đồ và vị trí dùng dataset minh họa Sunrise Apartment của source cũ. Trợ lý không coi đó là vị trí đã xác minh thực địa; phòng/tòa nhà không có dữ liệu sẽ nhận câu trả lời thiếu thông tin.
 - Câu hỏi về khói, cháy đang xảy ra, người mắc kẹt hoặc khẩn cấp nhận ngay thông tin **114**, không tiếp tục suy đoán quy trình chữa cháy.
 - **Phản ánh đến cơ quan chức năng** dẫn sang hướng dẫn và ứng dụng **Báo cháy 114** độc lập với Owner. FIREPASS không có form báo thành công gửi tới Cảnh sát PCCC và không tự chuyển nội dung cho Owner.
-- Nút **Gọi 114** luôn hiện ngay trên nút chat, độc lập với cuộc hội thoại. **Gọi 114** là liên kết `tel:114`; thiết bị có thể mở ứng dụng quay số. Trên desktop có hướng dẫn dùng điện thoại. FIREPASS không tự đặt cuộc gọi và không có trạng thái kết nối.
+- Đã bỏ nút nổi **Gọi 114** cạnh trợ lý. Kênh khẩn cấp trong nội dung hỗ trợ và phản hồi chatbot vẫn giữ nguyên.
 
 Nguồn cho kênh chính thức:
 
@@ -77,7 +77,7 @@ Nguồn cho kênh chính thức:
 ## Dữ liệu và giới hạn
 
 - `firepass_round2_v4`: state onboarding, chữ ký và bản lưu legacy. Khóa V3 cũ vẫn theo logic migration có sẵn.
-- `firepass_community_v3`: thông báo, lượt mở, dự kiến tham gia, phản ánh và ảnh; khởi tạo ba thông báo/ba phản ánh mẫu một lần. Không ghi đè state legacy khi khởi tạo.
+- `firepass_community_v3`: thông báo, lượt mở, xác nhận sẽ tham gia, phản ánh và ảnh; khởi tạo ba thông báo/ba phản ánh mẫu một lần. Không ghi đè state legacy khi khởi tạo.
 - Chỉ có một tòa nhà demo, các phòng demo theo source hiện có. Lượt xem được ghi theo phòng, không phải danh tính cư dân được xác thực; mẫu số 24 là số phòng/cư dân demo minh họa.
 - Dữ liệu mẫu có ngày tháng cố định 12/2026 và luôn được gắn nhãn demo. Không tự tạo lịch mới khi lịch mẫu đã qua.
 - Cùng trình duyệt/cùng địa chỉ có thể thử Owner đăng rồi Resident xem. Sự kiện storage hỗ trợ cập nhật các tab cùng origin; không giải quyết ghi đồng thời hoặc xung đột nhiều người dùng.

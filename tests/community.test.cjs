@@ -46,8 +46,8 @@ const KEY='firepass_community_v3';
   passed('requested demo clutter removed, role navigation renamed and public navigation preserved');
   await go('ownerDashboard');await page.locator('#mainNav').getByRole('button',{name:'Trang chủ',exact:true}).click();assert.equal(await screen().getAttribute('id'),'landing');
   await go('residentCommunity');await page.locator('#mainNav').getByRole('button',{name:'Trang chủ',exact:true}).click();assert.equal(await screen().getAttribute('id'),'landing');
-  assert.equal(await page.locator('#fp3EmergencyCall').getAttribute('href'),'tel:114');assert.equal(await page.locator('#fp3EmergencyCall').isVisible(),true);
-  const callBox=await page.locator('#fp3EmergencyCall').boundingBox(),chatBox=await page.locator('#fp3ChatLaunch').boundingBox();assert.ok(callBox.y+callBox.height<chatBox.y);
+  assert.equal(await page.locator('#fp3EmergencyCall').count(),0);
+
   // Test 1: assistant location/fallback/urgency and clickable navigation.
   await page.locator('#fp3ChatLaunch').click();
   await page.locator('#fp3ChatInput').fill('Bình chữa cháy gần phòng 608 ở đâu?');await page.locator('.fp3-chat-form button').click();
@@ -76,7 +76,7 @@ const KEY='firepass_community_v3';
   await page.locator('.brand').click();await page.locator('.role-card').filter({hasText:'Cư dân tòa nhà'}).click();await page.locator('#mainNav').getByRole('button',{name:'Bảng tin tòa nhà',exact:true}).click();
   const card=screen().locator('.fp3-card').filter({has:page.getByRole('heading',{name:'Tập huấn kiểm thử V3',exact:true})});await card.getByRole('button',{name:'Xem chi tiết',exact:true}).click();
   assert.equal((await data()).announcements.find(x=>x.id===a.id).views.length,1);
-  await screen().getByRole('button',{name:'Tôi dự kiến tham gia',exact:true}).click();assert.equal(Object.values((await data()).announcements.find(x=>x.id===a.id).rsvps)[0],'yes');
+  await screen().getByRole('button',{name:'Sẽ tham gia',exact:true}).click();assert.equal(Object.values((await data()).announcements.find(x=>x.id===a.id).rsvps)[0],'yes');assert.match(await screen().innerText(),/Đã xác nhận tham gia/);await page.reload();await page.evaluate(id=>FPC.openAnnouncement(id,false),a.id);assert.match(await screen().innerText(),/Đã xác nhận tham gia/);
   await page.evaluate(id=>FPC.openAnnouncement(id,false),a.id);assert.equal((await data()).announcements.find(x=>x.id===a.id).views.length,1);
   await page.evaluate(id=>FPC.openAnnouncement(id,true),a.id);assert.match(await screen().innerText(),/1\/24 cư dân demo đã mở/);
   await screen().getByRole('button',{name:'Chỉnh sửa',exact:true}).click();await page.locator('#fp3AnnLocation').fill('Sảnh tầng 2');await screen().getByRole('button',{name:'Đăng thông báo',exact:true}).click();assert.equal((await data()).announcements.find(x=>x.id===a.id).location,'Sảnh tầng 2');
@@ -121,7 +121,7 @@ const KEY='firepass_community_v3';
   for(const width of [1440,1280,1200,1181,1180,1024,768,390,360]){
    await page.setViewportSize({width,height:900});
    for(const id of routes){await go(id);const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(dimensions.scroll<=dimensions.width+1,`${id} overflow at ${width}: ${dimensions.scroll}`)}
-   await go('residentCommunity');await page.locator('#fp3ChatLaunch').click();const popup=await page.locator('#fp3Chat').boundingBox(),emergencyButton=await page.locator('#fp3EmergencyCall').boundingBox();assert.ok(popup.y>=0);assert.ok(popup.y+popup.height<=emergencyButton.y, 'Chat must not cover 114');await page.keyboard.press('Escape');
+   await go('residentCommunity');await page.locator('#fp3ChatLaunch').click();const popup=await page.locator('#fp3Chat').boundingBox(),chatButton=await page.locator('#fp3ChatLaunch').boundingBox();assert.ok(popup.y>=0);assert.ok(popup.y+popup.height<=chatButton.y, 'Chat must not cover its launcher');await page.keyboard.press('Escape');
    if(width===1440){await go('ownerDashboard');assert.equal(await page.locator('#mainNav button').first().evaluate(e=>getComputedStyle(e).fontSize),'14px')}
    if(width===390){await go('residentCommunity');await page.waitForTimeout(250);await page.locator('#toast').evaluate(e=>e.classList.remove('show'));await page.screenshot({path:path.join(output,'resident-mobile.png'),fullPage:true});await page.locator('#mobileNavToggle').click();assert.equal(await page.locator('#mainNav').isVisible(),true);await page.locator('#mainNav').getByRole('button',{name:'Bảng tin tòa nhà',exact:true}).click();await page.locator('#fp3Bell').click();assert.equal(await screen().getAttribute('id'),'residentAnnouncements');await page.locator('#fp3ChatLaunch').click();await page.screenshot({path:path.join(output,'chat-mobile.png'),fullPage:true});await page.keyboard.press('Escape')}
   }
